@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maktab Yangiliklari - O'zbekiston Ta'lim Portali</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a5f7a;
+            --secondary: #d4af37;
+            --accent: #e85d75;
+            --dark: #0f1419;
+            --light: #f8f9fa;
+            --success: #2ecc71;
+            --shadow: rgba(0, 0, 0, 0.1);
+            --gradient: linear-gradient(135deg, #1a5f7a 0%, #159d9d 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -1000px 0;
+            }
+            100% {
+                background-position: 1000px 0;
+            }
+        }
+
+        /* Header */
+        header {
+            background: var(--gradient);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 20px var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .logo-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 900;
+            letter-spacing: -1px;
+        }
+
+        .logo-text p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            padding: 0.75rem 3rem 0.75rem 1.5rem;
+            border: none;
+            border-radius: 30px;
+            width: 300px;
+            font-size: 0.95rem;
+            background: rgba(255,255,255,0.95);
+            transition: all 0.3s ease;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            width: 350px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+
+        .search-box button {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .search-box button:hover {
+            background: var(--secondary);
+            transform: translateY(-50%) scale(1.05);
+        }
+
+        .btn-add-news {
+            padding: 0.75rem 1.5rem;
+            background: var(--secondary);
+            color: var(--dark);
+            border: none;
+            border-radius: 30px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-add-news:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(212, 175, 55, 0.5);
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            margin-top: 1rem;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover, nav a.active {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Breaking News Ticker */
+        .breaking-news {
+            background: var(--accent);
+            color: white;
+            padding: 1rem 0;
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .breaking-news-content {
+            display: flex;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .breaking-label {
+            background: var(--dark);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 700;
+            white-space: nowrap;
+            margin-right: 1rem;
+        }
+
+        .breaking-text {
+            flex: 1;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        .breaking-text span {
+            display: inline-block;
+            animation: scroll-left 25s linear infinite;
+        }
+
+        @keyframes scroll-left {
+            0% {
+                transform: translateX(100%);
+            }
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 2rem;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        /* Category Tabs */
+        .category-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .category-tab {
+            padding: 0.75rem 1.5rem;
+            background: white;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .category-tab:hover, .category-tab.active {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px var(--shadow);
+        }
+
+        /* News Grid */
+        .news-grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .news-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px var(--shadow);
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.6s ease-out;
+            cursor: pointer;
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 35px var(--shadow);
+        }
+
+        .news-card.featured {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+        }
+
+        .news-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .news-card.featured .news-image {
+            height: 100%;
+        }
+
+        .news-card:hover .news-image {
+            transform: scale(1.05);
+        }
+
+        .news-content {
+            padding: 1.5rem;
+        }
+
+        .news-meta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .news-category {
+            background: var(--gradient);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .news-date {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .news-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 0.75rem;
+            line-height: 1.3;
+        }
+
+        .news-card.featured .news-title {
+            font-size: 2rem;
+        }
+
+        .news-excerpt {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .news-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+        }
+
+        .news-author {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .author-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+        }
+
+        .news-stats {
+            display: flex;
+            gap: 1rem;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .news-stats span {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            animation: slideInRight 0.8s ease-out 0.6s both;
+        }
+
+        .sidebar-section {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 20px var(--shadow);
+        }
+
+        .sidebar-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            border-bottom: 3px solid var(--secondary);
+            padding-bottom: 0.5rem;
+        }
+
+        .trending-item {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .trending-item:hover {
+            transform: translateX(5px);
+        }
+
+        .trending-item:last-child {
+            border-bottom: none;
+        }
+
+        .trending-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--secondary);
+            line-height: 1;
+        }
+
+        .trending-content h4 {
+            font-size: 0.95rem;
+            margin-bottom: 0.3rem;
+            color: var(--dark);
+        }
+
+        .trending-content p {
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .tag-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            background: var(--light);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .tag:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 1rem;
+            background: var(--gradient);
+            color: white;
+            border-radius: 15px;
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 900;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            max-width: 900px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideUp 0.4s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--accent);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .modal-close:hover {
+            transform: rotate(90deg);
+            background: var(--dark);
+        }
+
+        .modal-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .modal-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .modal-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Form */
+        .form-container {
+            padding: 2rem;
+        }
+
+        .form-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 900;
+            margin-bottom: 2rem;
+            color: var(--primary);
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: 'Source Sans 3', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26, 95, 122, 0.1);
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 30px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px var(--shadow);
+        }
+
+        .btn-secondary {
+            background: #ddd;
+            color: var(--dark);
+        }
+
+        .btn-secondary:hover {
+            background: #ccc;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 0 1rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--secondary);
+            transform: translateX(5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.6);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 3rem;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid var(--light);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* No Results */
+        .no-results {
+            text-align: center;
+            padding: 4rem 2rem;
+            display: none;
+        }
+
+        .no-results.active {
+            display: block;
+        }
+
+        .no-results-icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            opacity: 0.3;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                grid-column: 1;
+            }
+
+            .news-card.featured {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-top {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .search-box input {
+                width: 100%;
+            }
+
+            .search-box input:focus {
+                width: 100%;
+            }
+
+            nav ul {
+                gap: 0.5rem;
+                padding: 0.5rem 1rem;
+            }
+
+            nav a {
+                font-size: 0.9rem;
+                padding: 0.4rem 0.8rem;
+            }
+
+            .news-title {
+                font-size: 1.2rem;
+            }
+
+            .modal-content {
+                margin: 1rem;
+            }
+
+            .modal-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* Success Message */
+        .success-message {
+            position: fixed;
+            top: 100px;
+            right: 2rem;
+            background: var(--success);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            z-index: 3000;
+            animation: slideInRight 0.4s ease-out;
+            display: none;
+        }
+
+        .success-message.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Success Message -->
+    <div class="success-message" id="successMessage">
+        ✓ Yangilik muvaffaqiyatli qo'shildi!
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-top">
+            <div class="logo">
+                <div class="logo-icon">📚</div>
+                <div class="logo-text">
+                    <h1>Maktab Yangiliklari</h1>
+                    <p>O'zbekiston Ta'lim Portali</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Yangilik qidirish...">
+                    <button onclick="searchNews()">🔍</button>
+                </div>
+                <button class="btn-add-news" onclick="openAddNewsModal()">
+                    ➕ Yangilik qo'shish
+                </button>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#" class="active" data-category="all">Barchasi</a></li>
+                <li><a href="#" data-category="ta'lim">Ta'lim</a></li>
+                <li><a href="#" data-category="sport">Sport</a></li>
+                <li><a href="#" data-category="madaniyat">Madaniyat</a></li>
+                <li><a href="#" data-category="fan">Fan va texnologiya</a></li>
+                <li><a href="#" data-category="tadbirlar">Tadbirlar</a></li>
+                <li><a href="#" data-category="yutuqlar">Yutuqlar</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Breaking News -->
+    <div class="breaking-news">
+        <div class="breaking-news-content">
+            <div class="breaking-label">🔥 SO'NGGI YANGILIK</div>
+            <div class="breaking-text">
+                <span id="breakingText">O'zbekiston maktablari uchun yangi ta'lim standarti tasdiqlandi • Respublika olimpiadasida 50 ta oltin medal qo'lga kiritildi • Zamonaviy kompyuter xonalari ochildi • Xalqaro fan festivali e'lon qilindi</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <main>
+            <!-- Category Tabs -->
+            <div class="category-tabs" id="categoryTabs">
+                <div class="category-tab active" data-category="all">🌟 Barchasi</div>
+                <div class="category-tab" data-category="ta'lim">📖 Ta'lim</div>
+                <div class="category-tab" data-category="sport">⚽ Sport</div>
+                <div class="category-tab" data-category="madaniyat">🎭 Madaniyat</div>
+                <div class="category-tab" data-category="fan">🔬 Fan</div>
+                <div class="category-tab" data-category="tadbirlar">🎉 Tadbirlar</div>
+                <div class="category-tab" data-category="yutuqlar">🏆 Yutuqlar</div>
+            </div>
+
+            <!-- Loading -->
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Yuklanmoqda...</p>
+            </div>
+
+            <!-- No Results -->
+            <div class="no-results" id="noResults">
+                <div class="no-results-icon">🔍</div>
+                <h2>Hech narsa topilmadi</h2>
+                <p>Iltimos, boshqa so'z bilan qidiring</p>
+            </div>
+
+            <!-- News Grid -->
+            <div class="news-grid" id="newsGrid">
+                <!-- News cards will be inserted here -->
+            </div>
+        </main>
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <!-- Trending News -->
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">🔥 Top 5 Yangiliklar</h3>
+                <div id="trendingNews">
+                    <!-- Trending items will be inserted here -->
+                </div>
+            </div>
+
+            <!-- Tags -->
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">🏷️ Mashhur teglar</h3>
+                <div class="tag-cloud">
+                    <span class="tag" onclick="filterByTag('olimpiada')">#olimpiada</span>
+                    <span class="tag" onclick="filterByTag('maktab')">#maktab</span>
+                    <span class="tag" onclick="filterByTag('talim')">#ta'lim</span>
+                    <span class="tag" onclick="filterByTag('sport')">#sport</span>
+                    <span class="tag" onclick="filterByTag('fan')">#fan</span>
+                    <span class="tag" onclick="filterByTag('festival')">#festival</span>
+                    <span class="tag" onclick="filterByTag('konkurs')">#konkurs</span>
+                    <span class="tag" onclick="filterByTag('yutuq')">#yutuq</span>
+                </div>
+            </div>
+
+            <!-- Statistics -->
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">📊 Statistika</h3>
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-number" id="totalNews">0</div>
+                        <div class="stat-label">Jami yangiliklar</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number" id="todayNews">0</div>
+                        <div class="stat-label">Bugungi yangiliklar</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number" id="totalViews">0</div>
+                        <div class="stat-label">Jami ko'rishlar</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number" id="totalComments">0</div>
+                        <div class="stat-label">Jami izohlar</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Modal for News Details -->
+    <div class="modal" id="newsModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <img class="modal-image" id="modalImage" src="" alt="">
+            <div class="modal-body">
+                <div class="news-meta">
+                    <span class="news-category" id="modalCategory"></span>
+                    <span class="news-date" id="modalDate"></span>
+                </div>
+                <h2 class="modal-title" id="modalTitle"></h2>
+                <div class="modal-text" id="modalText"></div>
+                <div class="news-footer">
+                    <div class="news-author">
+                        <div class="author-avatar" id="modalAuthorAvatar"></div>
+                        <div>
+                            <div id="modalAuthor"></div>
+                            <small style="color: #666;">Muallif</small>
+                        </div>
+                    </div>
+                    <div class="news-stats">
+                        <span>👁️ <span id="modalViews">0</span></span>
+                        <span>💬 <span id="modalComments">0</span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Adding News -->
+    <div class="modal" id="addNewsModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeAddNewsModal()">&times;</button>
+            <div class="form-container">
+                <h2 class="form-title">Yangi Yangilik Qo'shish</h2>
+                <form id="addNewsForm">
+                    <div class="form-group">
+                        <label for="newsTitle">Sarlavha *</label>
+                        <input type="text" id="newsTitle" required placeholder="Yangilik sarlavhasini kiriting">
+                    </div>
+                    <div class="form-group">
+                        <label for="newsCategory">Kategoriya *</label>
+                        <select id="newsCategory" required>
+                            <option value="">Kategoriyani tanlang</option>
+                            <option value="ta'lim">Ta'lim</option>
+                            <option value="sport">Sport</option>
+                            <option value="madaniyat">Madaniyat</option>
+                            <option value="fan">Fan va texnologiya</option>
+                            <option value="tadbirlar">Tadbirlar</option>
+                            <option value="yutuqlar">Yutuqlar</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="newsExcerpt">Qisqacha mazmun *</label>
+                        <textarea id="newsExcerpt" required placeholder="Yangilik haqida qisqacha ma'lumot"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="newsContent">To'liq matn *</label>
+                        <textarea id="newsContent" required placeholder="Yangilik matni"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="newsAuthor">Muallif nomi *</label>
+                        <input type="text" id="newsAuthor" required placeholder="Ismingizni kiriting">
+                    </div>
+                    <div class="form-group">
+                        <label for="newsImage">Rasm URL</label>
+                        <input type="text" id="newsImage" placeholder="https://example.com/image.jpg">
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="closeAddNewsModal()">Bekor qilish</button>
+                        <button type="submit" class="btn btn-primary">Nashr qilish</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Maktab Yangiliklari</h3>
+                <p>O'zbekiston ta'lim tizimining eng yirik yangiliklar portali. Maktablar, o'quvchilar va o'qituvchilar uchun dolzarb ma'lumotlar.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link">📘</a>
+                    <a href="#" class="social-link">📷</a>
+                    <a href="#" class="social-link">📱</a>
+                    <a href="#" class="social-link">▶️</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Tez havolalar</h3>
+                <ul>
+                    <li><a href="#">Bosh sahifa</a></li>
+                    <li><a href="#">Yangiliklar</a></li>
+                    <li><a href="#">Tadbirlar</a></li>
+                    <li><a href="#">Bog'lanish</a></li>
+                    <li><a href="#">Foydalanish shartlari</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Kategoriyalar</h3>
+                <ul>
+                    <li><a href="#">Ta'lim</a></li>
+                    <li><a href="#">Sport</a></li>
+                    <li><a href="#">Madaniyat</a></li>
+                    <li><a href="#">Fan va texnologiya</a></li>
+                    <li><a href="#">Yutuqlar</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Aloqa</h3>
+                <ul>
+                    <li>📧 info@maktabyangiliklari.uz</li>
+                    <li>📞 +998 71 123 45 67</li>
+                    <li>📍 Toshkent, O'zbekiston</li>
+                    <li>🕐 Dush-Juma: 9:00-18:00</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Maktab Yangiliklari. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Sample news data
+        let newsData = [
+            {
+                id: 1,
+                title: "O'zbekiston maktablari uchun yangi ta'lim standarti tasdiqlandi",
+                category: "ta'lim",
+                excerpt: "Vazirlar Mahkamasi qarori bilan umumiy o'rta ta'lim maktablari uchun yangi Davlat ta'lim standartlari tasdiqlandi. Standartlar zamonaviy bilim talablariga javob beradi.",
+                content: "O'zbekiston Respublikasi Vazirlar Mahkamasining qarori bilan umumiy o'rta ta'lim maktablari uchun yangi Davlat ta'lim standartlari tasdiqlandi. Yangi standartlar 2024-2025 o'quv yilidan boshlab amaliyotga joriy etiladi. Standartlar zamonaviy bilim talablariga to'liq javob beradi va o'quvchilarning kreativ fikrlash, muammolarni hal qilish va jamoa bo'lib ishlash ko'nikmalarini rivojlantirishga qaratilgan. Shuningdek, STEM ta'limiga alohida e'tibor berilgan va yangi dasturlar ishlab chiqilgan.",
+                author: "Dilshod Rahmonov",
+                date: "2024-02-15",
+                image: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800",
+                views: 2543,
+                comments: 89,
+                featured: true
+            },
+            {
+                id: 2,
+                title: "Respublika olimpiadasida 50 ta oltin medal qo'lga kiritildi",
+                category: "yutuqlar",
+                excerpt: "Toshkent shahrida o'tkazilgan Respublika fan olimpiadasida O'zbekiston maktablari o'quvchilari 50 ta oltin medal qo'lga kiritishdi.",
+                content: "Toshkent shahrida o'tkazilgan Respublika miqyosidagi fan olimpiadasida O'zbekiston maktablari o'quvchilari ajoyib natijalar ko'rsatishdi. Matematika, fizika, kimyo va biologiya fanlaridan o'tkazilgan olimpiadada ishtirokchilar yuqori bilim darajasini namoyon etdilar. Jami 50 ta oltin, 75 ta kumush va 100 ta bronza medali sovrindorlarga topshirildi. Eng ko'p g'oliblar Toshkent, Samarqand va Buxoro viloyatlaridan bo'ldi.",
+                author: "Laylo Karimova",
+                date: "2024-02-14",
+                image: "https://images.unsplash.com/photo-1567168544813-cc03465b4fa8?w=800",
+                views: 1876,
+                comments: 54
+            },
+            {
+                id: 3,
+                title: "Zamonaviy kompyuter xonalari maktablarda ochildi",
+                category: "fan",
+                excerpt: "Respublika bo'ylab 500 ta maktabda zamonaviy kompyuter xonalari va IT laboratoriyalar ochildi.",
+                content: "Ta'lim vazirligi tomonidan amalga oshirilayotgan 'Raqamli maktab' dasturi doirasida respublika bo'ylab 500 ta umumiy o'rta ta'lim maktabida zamonaviy kompyuter xonalari va IT laboratoriyalar ochildi. Har bir xonada 25 ta eng so'nggi kompyuter, proyektor va boshqa zamonaviy jihozlar o'rnatildi. O'qituvchilar maxsus treninglardan o'tishdi va yangi metodikalarni o'zlashtirdilar. Bu loyiha o'quvchilarning raqamli savodxonligini oshirishga qaratilgan.",
+                author: "Sardor Toshmatov",
+                date: "2024-02-13",
+                image: "https://images.unsplash.com/photo-1531482615713-2afd69097998?w=800",
+                views: 1543,
+                comments: 42
+            },
+            {
+                id: 4,
+                title: "Xalqaro san'at festivali maktablarda boshlandi",
+                category: "madaniyat",
+                excerpt: "Yoshlarning ijodiy qobiliyatlarini rivojlantirish maqsadida xalqaro san'at festivali boshlandi.",
+                content: "O'zbekiston maktablarida xalqaro san'at festivali boshlandi. Festivalda raqs, musiqa, teatr va tasviriy san'at yo'nalishlarida 5000 dan ortiq o'quvchi ishtirok etmoqda. Festival doirasida masterklasslar, konsertlar va ko'rgazmalar tashkil etilmoqda. Xorijiy ekspertlar va professional san'atkorlar ishtirokida yoshlar o'z iste'dodlarini namoyon etish imkoniyatiga ega bo'lmoqdalar. Festival mart oyining oxirigacha davom etadi.",
+                author: "Nigora Abdullayeva",
+                date: "2024-02-12",
+                image: "https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?w=800",
+                views: 987,
+                comments: 28
+            },
+            {
+                id: 5,
+                title: "Maktab futbol chempionati finaliga yetdi",
+                category: "sport",
+                excerpt: "Respublika maktablar o'rtasidagi futbol chempionati final bosqichiga kirdi. 16 ta jamoada kurash davom etmoqda.",
+                content: "Respublika maktablar o'rtasidagi futbol chempionati qizg'in bosqichga kirdi. Final turida 16 ta eng kuchli jamoa o'zaro bellashuv olib bormoqda. Chempionat doirasida yosh futbolchilar professional murabbiylar rahbarligida o'z mahoratlarini namoyon etishmoqda. Final o'yinlari Toshkent shahrida o'tkaziladi va g'oliblar xalqaro turnirda ishtirok etish imkoniyatiga ega bo'ladilar. Chempionat mart oyida yakunlanadi.",
+                author: "Javohir Ismoilov",
+                date: "2024-02-11",
+                image: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=800",
+                views: 2134,
+                comments: 67
+            },
+            {
+                id: 6,
+                title: "Ekologik tadbirlar maktablarda kengaytirildi",
+                category: "tadbirlar",
+                excerpt: "Atrof-muhitni muhofaza qilish maqsadida maktablarda ekologik ma'rifat tadbirlari tashkil etilmoqda.",
+                content: "Ta'lim vazirligi va Ekologiya qo'mitasi hamkorligida respublika maktablarida ekologik ma'rifat tadbirlari kengaytirilmoqda. O'quvchilar atrof-muhitni asrash, chiqindilarni qayta ishlash va energiya tejash bo'yicha amaliy mashg'ulotlarda ishtirok etmoqdalar. Har bir maktabda ekologik to'garak tashkil etildi va yashil maydonchalarda daraxt ekish aksiyalari o'tkazilmoqda. Dastur doirasida o'quvchilar yerning ekologik muammolari va ularni hal qilish yo'llari haqida bilim olishmoqda.",
+                author: "Malika Nurmatova",
+                date: "2024-02-10",
+                image: "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=800",
+                views: 765,
+                comments: 19
+            }
+        ];
+
+        let currentCategory = 'all';
+        let searchTerm = '';
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            renderNews();
+            renderTrendingNews();
+            updateStatistics();
+            setupEventListeners();
+        });
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Navigation links
+            document.querySelectorAll('nav a').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    document.querySelectorAll('nav a').forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                    currentCategory = this.dataset.category;
+                    filterNews();
+                });
+            });
+
+            // Category tabs
+            document.querySelectorAll('.category-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    document.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    currentCategory = this.dataset.category;
+                    filterNews();
+                });
+            });
+
+            // Search input
+            document.getElementById('searchInput').addEventListener('keyup', function(e) {
+                if (e.key === 'Enter') {
+                    searchNews();
+                }
+            });
+
+            // Add news form
+            document.getElementById('addNewsForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                addNews();
+            });
+        }
+
+        // Render news
+        function renderNews(newsArray = newsData) {
+            const newsGrid = document.getElementById('newsGrid');
+            const loading = document.getElementById('loading');
+            const noResults = document.getElementById('noResults');
+
+            loading.classList.add('active');
+            newsGrid.innerHTML = '';
+
+            setTimeout(() => {
+                loading.classList.remove('active');
+
+                if (newsArray.length === 0) {
+                    noResults.classList.add('active');
+                    return;
+                } else {
+                    noResults.classList.remove('active');
+                }
+
+                newsArray.forEach((news, index) => {
+                    const newsCard = createNewsCard(news, index);
+                    newsGrid.innerHTML += newsCard;
+                });
+
+                // Add click listeners
+                document.querySelectorAll('.news-card').forEach((card, index) => {
+                    card.addEventListener('click', () => openNewsModal(newsArray[index]));
+                });
+            }, 500);
+        }
+
+        // Create news card HTML
+        function createNewsCard(news, index) {
+            const categoryEmojis = {
+                "ta'lim": "📖",
+                "sport": "⚽",
+                "madaniyat": "🎭",
+                "fan": "🔬",
+                "tadbirlar": "🎉",
+                "yutuqlar": "🏆"
+            };
+
+            const featuredClass = news.featured ? 'featured' : '';
+            const animationDelay = `style="animation-delay: ${index * 0.1}s"`;
+
+            return `
+                <div class="news-card ${featuredClass}" ${animationDelay}>
+                    <img src="${news.image}" alt="${news.title}" class="news-image">
+                    <div class="news-content">
+                        <div class="news-meta">
+                            <span class="news-category">${categoryEmojis[news.category]} ${news.category.charAt(0).toUpperCase() + news.category.slice(1)}</span>
+                            <span class="news-date">📅 ${formatDate(news.date)}</span>
+                        </div>
+                        <h2 class="news-title">${news.title}</h2>
+                        <p class="news-excerpt">${news.excerpt}</p>
+                        <div class="news-footer">
+                            <div class="news-author">
+                                <div class="author-avatar">${news.author.charAt(0)}</div>
+                                <span>${news.author}</span>
+                            </div>
+                            <div class="news-stats">
+                                <span>👁️ ${news.views}</span>
+                                <span>💬 ${news.comments}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Format date
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            const months = ['Yanvar', 'Fevral', 'Mart', 'Aprel', 'May', 'Iyun', 
+                          'Iyul', 'Avgust', 'Sentabr', 'Oktabr', 'Noyabr', 'Dekabr'];
+            return `${date.getDate()} ${months[date.getMonth()]}, ${date.getFullYear()}`;
+        }
+
+        // Filter news
+        function filterNews() {
+            let filtered = newsData;
+
+            if (currentCategory !== 'all') {
+                filtered = filtered.filter(news => news.category === currentCategory);
+            }
+
+            if (searchTerm) {
+                filtered = filtered.filter(news => 
+                    news.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                    news.excerpt.toLowerCase().includes(searchTerm.toLowerCase())
+                );
+            }
+
+            renderNews(filtered);
+        }
+
+        // Search news
+        function searchNews() {
+            searchTerm = document.getElementById('searchInput').value;
+            filterNews();
+        }
+
+        // Filter by tag
+        function filterByTag(tag) {
+            searchTerm = tag;
+            document.getElementById('searchInput').value = tag;
+            filterNews();
+        }
+
+        // Render trending news
+        function renderTrendingNews() {
+            const trendingContainer = document.getElementById('trendingNews');
+            const trending = [...newsData]
+                .sort((a, b) => b.views - a.views)
+                .slice(0, 5);
+
+            trendingContainer.innerHTML = trending.map((news, index) => `
+                <div class="trending-item" onclick="openNewsModal(newsData[${newsData.indexOf(news)}])">
+                    <div class="trending-number">${index + 1}</div>
+                    <div class="trending-content">
+                        <h4>${news.title}</h4>
+                        <p>👁️ ${news.views} • 💬 ${news.comments}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Update statistics
+        function updateStatistics() {
+            document.getElementById('totalNews').textContent = newsData.length;
+            
+            const today = new Date().toISOString().split('T')[0];
+            const todayNews = newsData.filter(news => news.date === today).length;
+            document.getElementById('todayNews').textContent = todayNews;
+
+            const totalViews = newsData.reduce((sum, news) => sum + news.views, 0);
+            document.getElementById('totalViews').textContent = totalViews.toLocaleString();
+
+            const totalComments = newsData.reduce((sum, news) => sum + news.comments, 0);
+            document.getElementById('totalComments').textContent = totalComments;
+        }
+
+        // Open news modal
+        function openNewsModal(news) {
+            const modal = document.getElementById('newsModal');
+            document.getElementById('modalImage').src = news.image;
+            document.getElementById('modalCategory').textContent = news.category;
+            document.getElementById('modalDate').textContent = formatDate(news.date);
+            document.getElementById('modalTitle').textContent = news.title;
+            document.getElementById('modalText').textContent = news.content;
+            document.getElementById('modalAuthor').textContent = news.author;
+            document.getElementById('modalAuthorAvatar').textContent = news.author.charAt(0);
+            document.getElementById('modalViews').textContent = news.views;
+            document.getElementById('modalComments').textContent = news.comments;
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('newsModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Open add news modal
+        function openAddNewsModal() {
+            document.getElementById('addNewsModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close add news modal
+        function closeAddNewsModal() {
+            document.getElementById('addNewsModal').classList.remove('active');
+            document.getElementById('addNewsForm').reset();
+            document.body.style.overflow = 'auto';
+        }
+
+        // Add news
+        function addNews() {
+            const title = document.getElementById('newsTitle').value;
+            const category = document.getElementById('newsCategory').value;
+            const excerpt = document.getElementById('newsExcerpt').value;
+            const content = document.getElementById('newsContent').value;
+            const author = document.getElementById('newsAuthor').value;
+            const image = document.getElementById('newsImage').value || 'https://images.unsplash.com/photo-1495020689067-958852a7765e?w=800';
+
+            const newNews = {
+                id: newsData.length + 1,
+                title: title,
+                category: category,
+                excerpt: excerpt,
+                content: content,
+                author: author,
+                date: new Date().toISOString().split('T')[0],
+                image: image,
+                views: 0,
+                comments: 0,
+                featured: false
+            };
+
+            newsData.unshift(newNews);
+            closeAddNewsModal();
+            renderNews();
+            renderTrendingNews();
+            updateStatistics();
+
+            // Show success message
+            const successMessage = document.getElementById('successMessage');
+            successMessage.classList.add('active');
+            setTimeout(() => {
+                successMessage.classList.remove('active');
+            }, 3000);
+        }
+
+        // Close modal on outside click
+        window.onclick = function(event) {
+            const newsModal = document.getElementById('newsModal');
+            const addNewsModal = document.getElementById('addNewsModal');
+            
+            if (event.target === newsModal) {
+                closeModal();
+            }
+            if (event.target === addNewsModal) {
+                closeAddNewsModal();
+            }
+        }
+    </script>
+</body>
+</html>
